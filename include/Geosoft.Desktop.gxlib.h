@@ -11184,6 +11184,19 @@ Std_App_iGetMultiChans_EDB(GX_VAR   GX_OBJECT_PTR,
                            GX_CONST GX_HANDLE_PTR,
                            GX_CONST GX_HANDLE_PTR);
 
+/*---------------- iScrollToChan_EDB[_public_app] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+App_iScrollToChan_EDB(GX_VAR   GX_OBJECT_PTR,
+                      GX_CONST GX_HANDLE_PTR,
+                      GX_CONST GX_LONG_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_App_iScrollToChan_EDB(GX_VAR   GX_OBJECT_PTR,
+                          GX_CONST GX_HANDLE_PTR,
+                          GX_CONST GX_LONG_PTR);
+
 /*---------------- iChannels_EDB[_public_app] ----------------*/
 
 
@@ -12288,6 +12301,17 @@ Std_App_LoadChannelAfter_EDB(GX_VAR   GX_OBJECT_PTR,
                              GX_CONST GX_HANDLE_PTR,
                              GX_CONST GX_STR_PTR,
                              GX_CONST GX_STR_PTR);
+
+/*---------------- SetChannelFinderActive_EDB[_public_app] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+App_SetChannelFinderActive_EDB(GX_VAR   GX_OBJECT_PTR,
+                               GX_CONST GX_LONG_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_App_SetChannelFinderActive_EDB(GX_VAR   GX_OBJECT_PTR,
+                                   GX_CONST GX_LONG_PTR);
 
 /*---------------- CreateNewGMS3D_EDOC[_extended_app] ----------------*/
 
@@ -21277,11 +21301,13 @@ Std_GetMaximumElementCount_NASVD(GX_VAR   GX_OBJECT_PTR,
 GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
 Serialize_NASVD(GX_VAR   GX_OBJECT_PTR,
                 GX_CONST GX_HANDLE_PTR,
-                GX_CONST GX_STR_PTR);
+                GX_CONST GX_STR_PTR,
+                GX_CONST GX_LONG_PTR);
 GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
 Std_Serialize_NASVD(GX_VAR   GX_OBJECT_PTR,
                     GX_CONST GX_HANDLE_PTR,
-                    GX_CONST GX_STR_PTR);
+                    GX_CONST GX_STR_PTR,
+                    GX_CONST GX_LONG_PTR);
 
 /*---------------- Deserialize_NASVD[_licensed] ----------------*/
 
@@ -23096,12 +23122,14 @@ FullSpectralAnalysis_RPS(GX_VAR   GX_OBJECT_PTR,
                          GX_CONST GX_STR_PTR,
                          GX_CONST GX_STR_PTR,
                          GX_CONST GX_STR_PTR,
+                         GX_CONST GX_STR_PTR,
                          GX_CONST GX_LONG_PTR,
                          GX_CONST GX_STR_PTR);
 GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
 Std_FullSpectralAnalysis_RPS(GX_VAR   GX_OBJECT_PTR,
                              GX_CONST GX_HANDLE_PTR,
                              GX_CONST GX_LONG_PTR,
+                             GX_CONST GX_STR_PTR,
                              GX_CONST GX_STR_PTR,
                              GX_CONST GX_STR_PTR,
                              GX_CONST GX_STR_PTR,
@@ -23778,28 +23806,319 @@ Std_CompressSpectrum_RPS(GX_VAR   GX_OBJECT_PTR,
                          GX_CONST GX_HANDLE_PTR,
                          GX_CONST GX_LONG_PTR);
 
-/*---------------- StabilizeSpectra_RPS[_licensed] ----------------*/
+/*---------------- RemoveSpectralBackground_RPS[_licensed] ----------------*/
 
 
 
 GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
-StabilizeSpectra_RPS(GX_VAR   GX_OBJECT_PTR,
-                     GX_CONST GX_HANDLE_PTR,
-                     GX_CONST GX_LONG_PTR,
-                     GX_CONST GX_STR_PTR,
-                     GX_CONST GX_STR_PTR,
-                     GX_CONST GX_STR_PTR,
-                     GX_CONST GX_STR_PTR,
-                     GX_CONST GX_STR_PTR);
+RemoveSpectralBackground_RPS(GX_VAR   GX_OBJECT_PTR,
+                             GX_CONST GX_HANDLE_PTR,
+                             GX_CONST GX_LONG_PTR,
+                             GX_CONST GX_STR_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_STR_PTR,
+                             GX_CONST GX_STR_PTR,
+                             GX_CONST GX_STR_PTR,
+                             GX_CONST GX_STR_PTR);
 GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
-Std_StabilizeSpectra_RPS(GX_VAR   GX_OBJECT_PTR,
+Std_RemoveSpectralBackground_RPS(GX_VAR   GX_OBJECT_PTR,
+                                 GX_CONST GX_HANDLE_PTR,
+                                 GX_CONST GX_LONG_PTR,
+                                 GX_CONST GX_STR_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_DOUBLE_PTR,
+                                 GX_CONST GX_STR_PTR,
+                                 GX_CONST GX_STR_PTR,
+                                 GX_CONST GX_STR_PTR,
+                                 GX_CONST GX_STR_PTR);
+
+/*---------------- SpectralRatioRadon_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+SpectralRatioRadon_RPS(GX_VAR   GX_OBJECT_PTR,
+                       GX_CONST GX_HANDLE_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_DOUBLE_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_CONST GX_HANDLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_SpectralRatioRadon_RPS(GX_VAR   GX_OBJECT_PTR,
+                           GX_CONST GX_HANDLE_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_DOUBLE_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_CONST GX_HANDLE_PTR);
+
+/*---------------- RadonConcentrationFromWindowedData_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+RadonConcentrationFromWindowedData_RPS(GX_VAR   GX_OBJECT_PTR,
+                                       GX_CONST GX_HANDLE_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_DOUBLE_PTR,
+                                       GX_CONST GX_DOUBLE_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_RadonConcentrationFromWindowedData_RPS(GX_VAR   GX_OBJECT_PTR,
+                                           GX_CONST GX_HANDLE_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_DOUBLE_PTR,
+                                           GX_CONST GX_DOUBLE_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_STR_PTR);
+
+/*---------------- RadonConcentrationFromSpectralData_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+RadonConcentrationFromSpectralData_RPS(GX_VAR   GX_OBJECT_PTR,
+                                       GX_CONST GX_HANDLE_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_STR_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_LONG_PTR,
+                                       GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_RadonConcentrationFromSpectralData_RPS(GX_VAR   GX_OBJECT_PTR,
+                                           GX_CONST GX_HANDLE_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_STR_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_LONG_PTR,
+                                           GX_CONST GX_STR_PTR);
+
+/*---------------- GetCalLibOverview_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+GetCalLibOverview_RPS(GX_VAR   GX_OBJECT_PTR,
+                      GX_CONST GX_STR_PTR,
+                      GX_CONST GX_HANDLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_GetCalLibOverview_RPS(GX_VAR   GX_OBJECT_PTR,
+                          GX_CONST GX_STR_PTR,
+                          GX_CONST GX_HANDLE_PTR);
+
+/*---------------- CreateMCF_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+CreateMCF_RPS(GX_VAR   GX_OBJECT_PTR,
+              GX_CONST GX_STR_PTR,
+              GX_CONST GX_STR_PTR,
+              GX_CONST GX_STR_PTR,
+              GX_CONST GX_DOUBLE_PTR,
+              GX_CONST GX_DOUBLE_PTR,
+              GX_CONST GX_DOUBLE_PTR,
+              GX_CONST GX_LONG_PTR,
+              GX_CONST GX_DOUBLE_PTR,
+              GX_CONST GX_DOUBLE_PTR,
+              GX_CONST GX_LONG_PTR,
+              GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_CreateMCF_RPS(GX_VAR   GX_OBJECT_PTR,
+                  GX_CONST GX_STR_PTR,
+                  GX_CONST GX_STR_PTR,
+                  GX_CONST GX_STR_PTR,
+                  GX_CONST GX_DOUBLE_PTR,
+                  GX_CONST GX_DOUBLE_PTR,
+                  GX_CONST GX_DOUBLE_PTR,
+                  GX_CONST GX_LONG_PTR,
+                  GX_CONST GX_DOUBLE_PTR,
+                  GX_CONST GX_DOUBLE_PTR,
+                  GX_CONST GX_LONG_PTR,
+                  GX_CONST GX_STR_PTR);
+
+/*---------------- UpgradeMCF_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+UpgradeMCF_RPS(GX_VAR   GX_OBJECT_PTR,
+               GX_CONST GX_STR_PTR,
+               GX_CONST GX_STR_PTR,
+               GX_CONST GX_STR_PTR,
+               GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_UpgradeMCF_RPS(GX_VAR   GX_OBJECT_PTR,
+                   GX_CONST GX_STR_PTR,
+                   GX_CONST GX_STR_PTR,
+                   GX_CONST GX_STR_PTR,
+                   GX_CONST GX_STR_PTR);
+
+/*---------------- ValidateMCFFile_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+ValidateMCFFile_RPS(GX_VAR   GX_OBJECT_PTR,
+                    GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_ValidateMCFFile_RPS(GX_VAR   GX_OBJECT_PTR,
+                        GX_CONST GX_STR_PTR);
+
+/*---------------- GetMCFInfo_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+GetMCFInfo_RPS(GX_VAR   GX_OBJECT_PTR,
+               GX_CONST GX_STR_PTR,
+               GX_VAR   GX_STR_PTR,
+               GX_CONST GX_LONG_PTR,
+               GX_VAR   GX_LONG_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR,
+               GX_VAR   GX_DOUBLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_GetMCFInfo_RPS(GX_VAR   GX_OBJECT_PTR,
+                   GX_CONST GX_STR_PTR,
+                   GX_VAR   GX_STR_PTR,
+                   GX_CONST GX_LONG_PTR,
+                   GX_VAR   GX_LONG_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR,
+                   GX_VAR   GX_DOUBLE_PTR);
+
+/*---------------- GetMCFPreviewSpectra_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+GetMCFPreviewSpectra_RPS(GX_VAR   GX_OBJECT_PTR,
+                         GX_CONST GX_STR_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
+                         GX_CONST GX_DOUBLE_PTR,
                          GX_CONST GX_HANDLE_PTR,
-                         GX_CONST GX_LONG_PTR,
-                         GX_CONST GX_STR_PTR,
-                         GX_CONST GX_STR_PTR,
-                         GX_CONST GX_STR_PTR,
-                         GX_CONST GX_STR_PTR,
-                         GX_CONST GX_STR_PTR);
+                         GX_CONST GX_HANDLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_GetMCFPreviewSpectra_RPS(GX_VAR   GX_OBJECT_PTR,
+                             GX_CONST GX_STR_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_DOUBLE_PTR,
+                             GX_CONST GX_HANDLE_PTR,
+                             GX_CONST GX_HANDLE_PTR);
+
+/*---------------- SetMCFCalibration_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+SetMCFCalibration_RPS(GX_VAR   GX_OBJECT_PTR,
+                      GX_CONST GX_STR_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_DOUBLE_PTR,
+                      GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_SetMCFCalibration_RPS(GX_VAR   GX_OBJECT_PTR,
+                          GX_CONST GX_STR_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_STR_PTR);
+
+/*---------------- GetMCFNuclideCodes_RPS[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+GetMCFNuclideCodes_RPS(GX_VAR   GX_OBJECT_PTR,
+                       GX_CONST GX_STR_PTR,
+                       GX_CONST GX_HANDLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_GetMCFNuclideCodes_RPS(GX_VAR   GX_OBJECT_PTR,
+                           GX_CONST GX_STR_PTR,
+                           GX_CONST GX_HANDLE_PTR);
 
 /*---------------- ApplyFilterToMask_SEMPLOT[_extended] ----------------*/
 
@@ -27019,6 +27338,31 @@ Std_BPFilt_VVU(GX_VAR   GX_OBJECT_PTR,
                GX_CONST GX_DOUBLE_PTR,
                GX_CONST GX_DOUBLE_PTR,
                GX_CONST GX_LONG_PTR);
+
+/*---------------- GaussianEnergyBroaden_VVU[_licensed] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+GaussianEnergyBroaden_VVU(GX_VAR   GX_OBJECT_PTR,
+                          GX_CONST GX_HANDLE_PTR,
+                          GX_CONST GX_HANDLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR,
+                          GX_CONST GX_DOUBLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_GaussianEnergyBroaden_VVU(GX_VAR   GX_OBJECT_PTR,
+                              GX_CONST GX_HANDLE_PTR,
+                              GX_CONST GX_HANDLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR,
+                              GX_CONST GX_DOUBLE_PTR);
 
 /*---------------- Clip_VVU[_public] ----------------*/
 

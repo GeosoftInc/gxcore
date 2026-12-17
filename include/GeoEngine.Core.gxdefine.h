@@ -1225,10 +1225,9 @@
 #define SYS_RUN_HOLD_NEVER      0
 #define SYS_RUN_HOLD_ONERROR    512
 #define SYS_RUN_HOLD_ALWAYS     1024
-#define SYS_RUN_TYPE_DOS         1
-#define SYS_RUN_TYPE_EXE         0
-#define SYS_RUN_TYPE_WINDOWS     2
-#define SYS_RUN_TYPE_CMD_LINE    4
+#define SYS_RUN_TYPE_EXE        0
+#define SYS_RUN_TYPE_DOS        1
+#define SYS_RUN_TYPE_WINDOWS    2
 #define SYS_RUN_WIN_NOWAIT    0
 #define SYS_RUN_WIN_WAIT      2048
 #define FIND_LOCAL_GEOSOFT    0

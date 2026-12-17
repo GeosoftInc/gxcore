@@ -2120,10 +2120,9 @@ namespace geosoft
             constexpr auto SYS_RUN_HOLD_ONERROR = 512;
             constexpr auto SYS_RUN_HOLD_ALWAYS = 1024;
 // SYS_RUN_TYPE
-            constexpr auto SYS_RUN_TYPE_DOS = 1;
             constexpr auto SYS_RUN_TYPE_EXE = 0;
+            constexpr auto SYS_RUN_TYPE_DOS = 1;
             constexpr auto SYS_RUN_TYPE_WINDOWS = 2;
-            constexpr auto SYS_RUN_TYPE_CMD_LINE = 4;
 // SYS_RUN_WIN
             constexpr auto SYS_RUN_WIN_NOWAIT = 0;
             constexpr auto SYS_RUN_WIN_WAIT = 2048;
@@ -5452,6 +5451,15 @@ namespace geosoft
                     gx_->throw_on_error();
                     param2.resize(gx_string_len(param2.c_str()));
                 }
+                void get_chan_description(int32_t param1, gx_string_type& param2)
+                {
+                    int32_t paramSize3 = DB_GROUP_CLASS_SIZE * STRING_CHAR_SIZE;
+                    param2.resize(DB_GROUP_CLASS_SIZE);
+                    IGetChanDescription_DB(
+                        gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), (gx_string_char_type*)param2.data(), reinterpret_cast<const long*>(&paramSize3 ));
+                    gx_->throw_on_error();
+                    param2.resize(gx_string_len(param2.c_str()));
+                }
                 int32_t get_chan_decimal(int32_t param1)
                 {
                     int32_t ret = iGetChanDecimal_DB(
@@ -5478,6 +5486,15 @@ namespace geosoft
                     int32_t paramSize3 = STR_DEFAULT * STRING_CHAR_SIZE;
                     param2.resize(STR_DEFAULT);
                     IGetChanLabel_DB(
+                        gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), (gx_string_char_type*)param2.data(), reinterpret_cast<const long*>(&paramSize3 ));
+                    gx_->throw_on_error();
+                    param2.resize(gx_string_len(param2.c_str()));
+                }
+                void get_chan_label_actual(int32_t param1, gx_string_type& param2)
+                {
+                    int32_t paramSize3 = STR_DEFAULT * STRING_CHAR_SIZE;
+                    param2.resize(STR_DEFAULT);
+                    IGetChanLabelActual_DB(
                         gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), (gx_string_char_type*)param2.data(), reinterpret_cast<const long*>(&paramSize3 ));
                     gx_->throw_on_error();
                     param2.resize(gx_string_len(param2.c_str()));
@@ -5631,6 +5648,12 @@ namespace geosoft
                 void set_chan_class(int32_t param1, const gx_string_type& param2)
                 {
                     SetChanClass_DB(
+                        gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), param2.c_str());
+                    gx_->throw_on_error();
+                }
+                void set_chan_description(int32_t param1, const gx_string_type& param2)
+                {
+                    SetChanDescription_DB(
                         gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), param2.c_str());
                     gx_->throw_on_error();
                 }
@@ -6235,6 +6258,13 @@ namespace geosoft
                 int32_t dup_symb(int32_t param1, const gx_string_type& param2)
                 {
                     int32_t ret = DupSymb_DB(
+                                      gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), param2.c_str());
+                    gx_->throw_on_error();
+                    return ret;
+                }
+                int32_t dup_symb_no_description(int32_t param1, const gx_string_type& param2)
+                {
+                    int32_t ret = DupSymbNoDescription_DB(
                                       gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1), param2.c_str());
                     gx_->throw_on_error();
                     return ret;
@@ -10384,6 +10414,13 @@ namespace geosoft
                     gx_->throw_on_error();
                     return ret;
                 }
+                int32_t scroll_to_chan(int32_t param1)
+                {
+                    int32_t ret = App_iScrollToChan_EDB(
+                                      gx_->pGeo, reinterpret_cast<const long*>(&handle_), reinterpret_cast<const long*>(&param1));
+                    gx_->throw_on_error();
+                    return ret;
+                }
                 int32_t channels()
                 {
                     int32_t ret = App_iChannels_EDB(
@@ -10916,6 +10953,13 @@ namespace geosoft
                 {
                     App_LoadChannelAfter_EDB(
                         gx_->pGeo, reinterpret_cast<const long*>(&handle_), param1.c_str(), param2.c_str());
+                    gx_->throw_on_error();
+                }
+                static void set_channel_finder_active(int32_t param1)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    App_SetChannelFinderActive_EDB(
+                        gx_->pGeo, reinterpret_cast<const long*>(&param1));
                     gx_->throw_on_error();
                 }
 
@@ -19746,6 +19790,13 @@ namespace geosoft
                         gx_->pGeo, param1.c_str(), param2.c_str(), param3.c_str(), param4.c_str(), reinterpret_cast<const long*>(&param5), &param6, &param7, &param8);
                     gx_->throw_on_error();
                 }
+                static void apply_transformation_with_fixed_origin(const gx_string_type& param1, const gx_string_type& param2, const gx_string_type& param3, const gx_string_type& param4, int32_t param5, double param6, double param7, double param8)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    ApplyTransformationWithFixedOrigin_MESHUTIL(
+                        gx_->pGeo, param1.c_str(), param2.c_str(), param3.c_str(), param4.c_str(), reinterpret_cast<const long*>(&param5), &param6, &param7, &param8);
+                    gx_->throw_on_error();
+                }
 
             };
             class GXMETA
@@ -23471,10 +23522,10 @@ namespace geosoft
                         gx_->pGeo, reinterpret_cast<long*>(&param1));
                     gx_->throw_on_error();
                 }
-                void serialize(const gx_string_type& param1)
+                void serialize(const gx_string_type& param1, int32_t param2)
                 {
                     Serialize_NASVD(
-                        gx_->pGeo, reinterpret_cast<const long*>(&handle_), param1.c_str());
+                        gx_->pGeo, reinterpret_cast<const long*>(&handle_), param1.c_str(), reinterpret_cast<const long*>(&param2));
                     gx_->throw_on_error();
                 }
                 static GXNASVDPtr deserialize(const gx_string_type& param1)
@@ -25371,11 +25422,11 @@ namespace geosoft
                         gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), reinterpret_cast<const long*>(&param3), &param4, &param5, reinterpret_cast<const long*>(&param6), param7.c_str());
                     gx_->throw_on_error();
                 }
-                static void full_spectral_analysis(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, const gx_string_type& param5, const gx_string_type& param6, int32_t param7, const gx_string_type& param8)
+                static void full_spectral_analysis(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, const gx_string_type& param5, const gx_string_type& param6, const gx_string_type& param7, int32_t param8, const gx_string_type& param9)
                 {
                     GXContextPtr gx_ = GXContext::current();
                     FullSpectralAnalysis_RPS(
-                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), param4.c_str(), param5.c_str(), param6.c_str(), reinterpret_cast<const long*>(&param7), param8.c_str());
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), param4.c_str(), param5.c_str(), param6.c_str(), param7.c_str(), reinterpret_cast<const long*>(&param8), param9.c_str());
                     gx_->throw_on_error();
                 }
                 static void dead_time_correction(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, double param5, const gx_string_type& param6)
@@ -25539,11 +25590,91 @@ namespace geosoft
                         gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&gx_->handle(param2)), reinterpret_cast<const long*>(&param3));
                     gx_->throw_on_error();
                 }
-                static void stabilize_spectra(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, const gx_string_type& param5, const gx_string_type& param6, const gx_string_type& param7)
+                static void remove_spectral_background(GXDBPtr param1, int32_t param2, const gx_string_type& param3, double param4, double param5, double param6, double param7, double param8, double param9, double param10, const gx_string_type& param11, const gx_string_type& param12, const gx_string_type& param13, const gx_string_type& param14)
                 {
                     GXContextPtr gx_ = GXContext::current();
-                    StabilizeSpectra_RPS(
-                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), param4.c_str(), param5.c_str(), param6.c_str(), param7.c_str());
+                    RemoveSpectralBackground_RPS(
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), &param4, &param5, &param6, &param7, &param8, &param9, &param10, param11.c_str(), param12.c_str(), param13.c_str(), param14.c_str());
+                    gx_->throw_on_error();
+                }
+                static void spectral_ratio_radon(GXDBPtr param1, int32_t param2, const gx_string_type& param3, double param4, double param5, double param6, double param7, double param8, double param9, double param10, const gx_string_type& param11, const gx_string_type& param12, const gx_string_type& param13, const gx_string_type& param14, int32_t param15, int32_t param16, int32_t param17, int32_t param18, GXVAPtr param19)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    SpectralRatioRadon_RPS(
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), &param4, &param5, &param6, &param7, &param8, &param9, &param10, param11.c_str(), param12.c_str(), param13.c_str(), param14.c_str(), reinterpret_cast<const long*>(&param15), reinterpret_cast<const long*>(&param16), reinterpret_cast<const long*>(&param17), reinterpret_cast<const long*>(&param18), reinterpret_cast<const long*>(&gx_->handle(param19)));
+                    gx_->throw_on_error();
+                }
+                static void radon_concentration_from_windowed_data(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, double param5, double param6, const gx_string_type& param7, const gx_string_type& param8)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    RadonConcentrationFromWindowedData_RPS(
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), param4.c_str(), &param5, &param6, param7.c_str(), param8.c_str());
+                    gx_->throw_on_error();
+                }
+                static void radon_concentration_from_spectral_data(GXDBPtr param1, int32_t param2, const gx_string_type& param3, const gx_string_type& param4, const gx_string_type& param5, const gx_string_type& param6, int32_t param7, int32_t param8, int32_t param9, int32_t param10, const gx_string_type& param11)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    RadonConcentrationFromSpectralData_RPS(
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&param2), param3.c_str(), param4.c_str(), param5.c_str(), param6.c_str(), reinterpret_cast<const long*>(&param7), reinterpret_cast<const long*>(&param8), reinterpret_cast<const long*>(&param9), reinterpret_cast<const long*>(&param10), param11.c_str());
+                    gx_->throw_on_error();
+                }
+                static void get_cal_lib_overview(const gx_string_type& param1, GXLSTPtr param2)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    GetCalLibOverview_RPS(
+                        gx_->pGeo, param1.c_str(), reinterpret_cast<const long*>(&gx_->handle(param2)));
+                    gx_->throw_on_error();
+                }
+                static void create_mcf(const gx_string_type& param1, const gx_string_type& param2, const gx_string_type& param3, double param4, double param5, double param6, int32_t param7, double param8, double param9, int32_t param10, const gx_string_type& param11)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    CreateMCF_RPS(
+                        gx_->pGeo, param1.c_str(), param2.c_str(), param3.c_str(), &param4, &param5, &param6, reinterpret_cast<const long*>(&param7), &param8, &param9, reinterpret_cast<const long*>(&param10), param11.c_str());
+                    gx_->throw_on_error();
+                }
+                static void upgrade_mcf(const gx_string_type& param1, const gx_string_type& param2, const gx_string_type& param3, const gx_string_type& param4)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    UpgradeMCF_RPS(
+                        gx_->pGeo, param1.c_str(), param2.c_str(), param3.c_str(), param4.c_str());
+                    gx_->throw_on_error();
+                }
+                static void validate_mcf_file(const gx_string_type& param1)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    ValidateMCFFile_RPS(
+                        gx_->pGeo, param1.c_str());
+                    gx_->throw_on_error();
+                }
+                static void get_mcf_info(const gx_string_type& param1, gx_string_type& param2, int32_t& param3, double& param4, double& param5, double& param6, double& param7, double& param8, double& param9, double& param10, double& param11)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    int32_t paramSize2 = STR_DEFAULT * STRING_CHAR_SIZE;
+                    param2.resize(STR_DEFAULT);
+                    GetMCFInfo_RPS(
+                        gx_->pGeo, param1.c_str(), (gx_string_char_type*)param2.data(), reinterpret_cast<const long*>(&paramSize2 ), reinterpret_cast<long*>(&param3), &param4, &param5, &param6, &param7, &param8, &param9, &param10, &param11);
+                    gx_->throw_on_error();
+                    param2.resize(gx_string_len(param2.c_str()));
+                }
+                static void get_mcf_preview_spectra(const gx_string_type& param1, double param2, double param3, double param4, double param5, double param6, double param7, double param8, GXVVPtr param9, GXVAPtr param10)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    GetMCFPreviewSpectra_RPS(
+                        gx_->pGeo, param1.c_str(), &param2, &param3, &param4, &param5, &param6, &param7, &param8, reinterpret_cast<const long*>(&gx_->handle(param9)), reinterpret_cast<const long*>(&gx_->handle(param10)));
+                    gx_->throw_on_error();
+                }
+                static void set_mcf_calibration(const gx_string_type& param1, double param2, double param3, double param4, double param5, double param6, double param7, double param8, const gx_string_type& param9)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    SetMCFCalibration_RPS(
+                        gx_->pGeo, param1.c_str(), &param2, &param3, &param4, &param5, &param6, &param7, &param8, param9.c_str());
+                    gx_->throw_on_error();
+                }
+                static void get_mcf_nuclide_codes(const gx_string_type& param1, GXVVPtr param2)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    GetMCFNuclideCodes_RPS(
+                        gx_->pGeo, param1.c_str(), reinterpret_cast<const long*>(&gx_->handle(param2)));
                     gx_->throw_on_error();
                 }
 
@@ -28091,6 +28222,16 @@ namespace geosoft
                     DumpGeometryToTextFile_SURFACE(
                         gx_->pGeo, param1.c_str(), param2.c_str());
                     gx_->throw_on_error();
+                }
+                static void get_guid(const gx_string_type& param1, gx_string_type& param2)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    int32_t paramSize2 = STR_DEFAULT * STRING_CHAR_SIZE;
+                    param2.resize(STR_DEFAULT);
+                    IGetGUID_SURFACE(
+                        gx_->pGeo, param1.c_str(), (gx_string_char_type*)param2.data(), reinterpret_cast<const long*>(&paramSize2 ));
+                    gx_->throw_on_error();
+                    param2.resize(gx_string_len(param2.c_str()));
                 }
 
             };
@@ -33096,6 +33237,13 @@ namespace geosoft
                     GXContextPtr gx_ = GXContext::current();
                     BPFilt_VVU(
                         gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&gx_->handle(param2)), &param3, &param4, reinterpret_cast<const long*>(&param5));
+                    gx_->throw_on_error();
+                }
+                static void gaussian_energy_broaden(GXVVPtr param1, GXVVPtr param2, double param3, double param4, double param5, double param6, double param7, double param8)
+                {
+                    GXContextPtr gx_ = GXContext::current();
+                    GaussianEnergyBroaden_VVU(
+                        gx_->pGeo, reinterpret_cast<const long*>(&gx_->handle(param1)), reinterpret_cast<const long*>(&gx_->handle(param2)), &param3, &param4, &param5, &param6, &param7, &param8);
                     gx_->throw_on_error();
                 }
                 static void clip(GXVVPtr param1, double param2, double param3, int32_t param4)

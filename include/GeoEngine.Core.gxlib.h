@@ -2060,6 +2060,23 @@ Std_IGetChanClass_DB(GX_VAR   GX_OBJECT_PTR,
                      GX_VAR   GX_STR_PTR,
                      GX_CONST GX_LONG_PTR);
 
+/*---------------- IGetChanDescription_DB[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+IGetChanDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                       GX_CONST GX_HANDLE_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_VAR   GX_STR_PTR,
+                       GX_CONST GX_LONG_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_IGetChanDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                           GX_CONST GX_HANDLE_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_VAR   GX_STR_PTR,
+                           GX_CONST GX_LONG_PTR);
+
 /*---------------- iGetChanDecimal_DB[_public] ----------------*/
 
 
@@ -2119,6 +2136,23 @@ Std_IGetChanLabel_DB(GX_VAR   GX_OBJECT_PTR,
                      GX_CONST GX_LONG_PTR,
                      GX_VAR   GX_STR_PTR,
                      GX_CONST GX_LONG_PTR);
+
+/*---------------- IGetChanLabelActual_DB[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+IGetChanLabelActual_DB(GX_VAR   GX_OBJECT_PTR,
+                       GX_CONST GX_HANDLE_PTR,
+                       GX_CONST GX_LONG_PTR,
+                       GX_VAR   GX_STR_PTR,
+                       GX_CONST GX_LONG_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_IGetChanLabelActual_DB(GX_VAR   GX_OBJECT_PTR,
+                           GX_CONST GX_HANDLE_PTR,
+                           GX_CONST GX_LONG_PTR,
+                           GX_VAR   GX_STR_PTR,
+                           GX_CONST GX_LONG_PTR);
 
 /*---------------- IGetChanName_DB[_public] ----------------*/
 
@@ -2436,6 +2470,21 @@ Std_SetChanClass_DB(GX_VAR   GX_OBJECT_PTR,
                     GX_CONST GX_HANDLE_PTR,
                     GX_CONST GX_LONG_PTR,
                     GX_CONST GX_STR_PTR);
+
+/*---------------- SetChanDescription_DB[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+SetChanDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                      GX_CONST GX_HANDLE_PTR,
+                      GX_CONST GX_LONG_PTR,
+                      GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_SetChanDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                          GX_CONST GX_HANDLE_PTR,
+                          GX_CONST GX_LONG_PTR,
+                          GX_CONST GX_STR_PTR);
 
 /*---------------- SetChanDecimal_DB[_public] ----------------*/
 
@@ -3799,6 +3848,21 @@ Std_DupSymb_DB(GX_VAR   GX_OBJECT_PTR,
                GX_CONST GX_HANDLE_PTR,
                GX_CONST GX_LONG_PTR,
                GX_CONST GX_STR_PTR);
+
+/*---------------- DupSymbNoDescription_DB[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+DupSymbNoDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                        GX_CONST GX_HANDLE_PTR,
+                        GX_CONST GX_LONG_PTR,
+                        GX_CONST GX_STR_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_DupSymbNoDescription_DB(GX_VAR   GX_OBJECT_PTR,
+                            GX_CONST GX_HANDLE_PTR,
+                            GX_CONST GX_LONG_PTR,
+                            GX_CONST GX_STR_PTR);
 
 /*---------------- DupSymbNoLock_DB[_public] ----------------*/
 
@@ -15083,6 +15147,31 @@ Std_ApplyTransformation_MESHUTIL(GX_VAR   GX_OBJECT_PTR,
                                  GX_CONST GX_DOUBLE_PTR,
                                  GX_CONST GX_DOUBLE_PTR,
                                  GX_CONST GX_DOUBLE_PTR);
+
+/*---------------- ApplyTransformationWithFixedOrigin_MESHUTIL[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+ApplyTransformationWithFixedOrigin_MESHUTIL(GX_VAR   GX_OBJECT_PTR,
+                                            GX_CONST GX_STR_PTR,
+                                            GX_CONST GX_STR_PTR,
+                                            GX_CONST GX_STR_PTR,
+                                            GX_CONST GX_STR_PTR,
+                                            GX_CONST GX_LONG_PTR,
+                                            GX_CONST GX_DOUBLE_PTR,
+                                            GX_CONST GX_DOUBLE_PTR,
+                                            GX_CONST GX_DOUBLE_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_ApplyTransformationWithFixedOrigin_MESHUTIL(GX_VAR   GX_OBJECT_PTR,
+                                                GX_CONST GX_STR_PTR,
+                                                GX_CONST GX_STR_PTR,
+                                                GX_CONST GX_STR_PTR,
+                                                GX_CONST GX_STR_PTR,
+                                                GX_CONST GX_LONG_PTR,
+                                                GX_CONST GX_DOUBLE_PTR,
+                                                GX_CONST GX_DOUBLE_PTR,
+                                                GX_CONST GX_DOUBLE_PTR);
 
 /*---------------- CreateAttrib_META[_public] ----------------*/
 
@@ -28832,6 +28921,21 @@ GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
 Std_DumpGeometryToTextFile_SURFACE(GX_VAR   GX_OBJECT_PTR,
                                    GX_CONST GX_STR_PTR,
                                    GX_CONST GX_STR_PTR);
+
+/*---------------- IGetGUID_SURFACE[_public] ----------------*/
+
+
+
+GX_WRAPPER_FUNC GX_LONG GX_WRAPPER_CALL
+IGetGUID_SURFACE(GX_VAR   GX_OBJECT_PTR,
+                 GX_CONST GX_STR_PTR,
+                 GX_VAR   GX_STR_PTR,
+                 GX_CONST GX_LONG_PTR);
+GX_STANDARD_FUNC GX_LONG GX_STANDARD_CALL
+Std_IGetGUID_SURFACE(GX_VAR   GX_OBJECT_PTR,
+                     GX_CONST GX_STR_PTR,
+                     GX_VAR   GX_STR_PTR,
+                     GX_CONST GX_LONG_PTR);
 
 /*---------------- Create_SURFACEITEM[_public] ----------------*/
 
